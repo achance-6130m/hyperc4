@@ -6,17 +6,17 @@ import { CIDString, NFTStorage } from "nft.storage";
 // @ts-ignore
 import { Blob, File, Web3Storage } from "web3.storage";
 
-import { InvalidOrMissingError, StorageError } from "../errors.js";
+import { HypercertStorageInterface, HypercertStorageProps } from "../types/client.js";
+import { InvalidOrMissingError, StorageError } from "../types/errors.js";
 import { HypercertMetadata } from "../types/metadata.js";
 
 const getCid = (cidOrIpfsUri: string) => cidOrIpfsUri.replace("ipfs://", "");
 
-type HypercertStorageProps = {
-  nftStorageToken?: string;
-  web3StorageToken?: string;
-};
-
-export default class HypercertsStorage {
+/**
+ * HypercertsStorage is a wrapper around NFT.storage and web3.storage
+ * @deprecated refactored into storage.ts that doesn't throw but enables read only
+ */
+export default class HypercertsStorage implements HypercertStorageInterface {
   nftStorageClient: NFTStorage;
   web3StorageClient: Web3Storage;
 
@@ -91,6 +91,7 @@ export default class HypercertsStorage {
   }
 
   /**
+   * Get arbitrary data from web3.storage. Use with caution because there's no guarantee that the data will be there or safe.
    * Get arbitrary data from web3.storage. Use with caution because there's no guarantee that the data will be there or safe.
    * @param cidOrIpfsUri
    * @returns JSON data or error
