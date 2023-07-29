@@ -2,7 +2,7 @@
 
 Allowlists are an efficient way to enable distribution of hypercert fractions amongst a group.
 First, the creator will create the hypercert with the metadata and an immutable allowlist.
-With the `claimId``, every account specified in the allowlist can later mint their fraction token from that allowlist.
+With the `claimId`, every account specified in the allowlist can later mint their fraction token from that allowlist.
 
 ## Create an allowlist
 
