@@ -17,9 +17,9 @@ The resulting hypercert will be wholly owned by the creator.
 import { TransferRestrictions, formatHypercertData } from "@hypercerts-org/sdk"
 
 const { metadata } = formatHypercertData(...);
-const totalUnits = "10000";
+const totalUnits = 10000n;
 
-const tx: Promise<ContractTransaction> = await hypercerts.mintClaim({
+const txHash = await hypercerts.mintClaim({
   metadata,
   totalUnits,
   transferRestrictions: TransferRestrictions.FromCreatorOnly,
