@@ -15,10 +15,18 @@ Navigate to `contracts/`. Configure your `.env` file by following the instructio
 
 ### Build and deploy the smart contracts
 
+---
+
+**NOTE**
+
+While we use foundry for developement and testing, we use hardhat for deployment. This is because hardhat is more flexible and allows us to easily integrate with OpenZeppelin tools for upgradeable contracts.
+
+---
+
 If you are deploying on a new network, configure `contracts/hardhat.config.ts` to support the new network under the `networks` key.
 
 ```javascript
-    "optimism-goeri": getChainConfig("optimism-goerli"),
+    "sepolia": getChainConfig("sepolia"),
 ```
 
 Build the contracts and deploy. Specify the network to match the key used in `hardhat.config.ts`.
@@ -49,13 +57,23 @@ to get set up.
 
 Update `graph/networks.json` with the new proxy address. To speed up indexing, you set the `startBlock` to the block containing the contract creation. We can add multiple networks that are monitored by the same subgraph. For more details, see the [Graph documentation](https://thegraph.com/docs/en/deploying/deploying-a-subgraph-to-hosted/#deploying-the-subgraph-to-multiple-ethereum-networks).
 
-Now deploy the subgraph
+To separate test from production, we use a different subgraph for each network. This means that we need to deploy a new subgraph for each network; but we group the deployments in the scripts.
+
+- Create a new deploy script for the network in the `package.json` of the `graph/` directory. For example, if you are deploying to the `sepolia` network, you would add the following script:
+
+````json
+      "deploy:sepolia": "graph deploy --node https://api.thegraph.com/deploy/ --network sepolia hypercerts-admin/hypercerts-sepolia"
+      ```
+
+* Add the deploy script to `deploy:test` or `deploy:prod` depending on whether you are deploying to a test or production network.
+
+* Now deploy the subgraph
 
 ```sh
 # Run in graph/
 yarn build
-yarn deploy:hosted
-```
+yarn deploy:test
+````
 
 ## OpenZeppelin Defender
 

@@ -9,7 +9,7 @@ HypercertIndexer, and HypercertMinter classes, respectively.
 ```js
 const {
   client: { storage },
-} = new HypercertClient({});
+} = new HypercertClient({ chain: { id: 5 } });
 ```
 
 The `storage` is a utility class that provides methods for storing and retrieving Hypercert metadata off-chain on IPFS. It is used by the HypercertClient to store metadata when creating new Hypercerts.
@@ -17,7 +17,7 @@ The `storage` is a utility class that provides methods for storing and retrievin
 ```js
 const {
   client: { indexer },
-} = new HypercertClient({});
+} = new HypercertClient({ chain: { id: 5 } });
 ```
 
 The `indexer` is a utility class that provides methods for indexing and searching Hypercerts based on various criteria.
@@ -26,7 +26,7 @@ It is used by the HypercertClient to retrieve event-based data via the subgraph.
 ```js
 const {
   client: { contract },
-} = new HypercertClient({});
+} = new HypercertClient({ chain: { id: 5 } });
 ```
 
 Finally we have a `contract` that provides methods for interacting with the HypercertMinter smart contract. It is used
@@ -37,7 +37,7 @@ For example, a developer could use the storage instance to store metadata for a 
 
 ## Indexer
 
-For indexing purposes, we rely on the [Graph](https://thegraph.com/docs/en/) to index Hypercert events. To make the subgraph easily accessible with typed methods and object we wrap the [Graph Client](https://github.com/graphprotocol/graph-client) and its SDK.
+For indexing purposes, we rely on the [Graph](https://thegraph.com/docs/en/) to index Hypercert events. To make the subgraph easily accessible with typed methods and object we provide a client that wraps [urql](https://formidable.com/open-source/urql/) into an opiniated set of queries.
 
 ### Live graph playground
 
@@ -56,7 +56,7 @@ Here's one example from our frontend where we let [react-query](https://www.npmj
 import { useHypercertClient } from "./hypercerts-client";
 import { useQuery } from "@tanstack/react-query";
 
-export const useFractionsByOwner = (owner: string) => {
+export const useFractionsByOwner = (owner: `0x${string}`) => {
   const {
     client: { indexer },
   } = useHypercertClient();
@@ -93,16 +93,15 @@ The query takes the following input parameters:
 
 The query returns an array of claim objects that match the input parameters. Each claim object has the following fields:
 
-| Field        | Type     | Description                                    |
-| ------------ | -------- | ---------------------------------------------- |
-| `chainName`  | `String` | The name of the chain the claim was minted on. |
-| `contract`   | `Bytes`  | The address of the contract.                   |
-| `tokenID`    | `String` | The token ID.                                  |
-| `creator`    | `Bytes`  | The address of the creator.                    |
-| `id`         | `ID`     | The ID of the claim.                           |
-| `owner`      | `Bytes`  | The address of the owner.                      |
-| `totalUnits` | `BigInt` | The total number of units.                     |
-| `uri`        | `String` | The URI of the claim metadata.                 |
+| Field        | Type     | Description                    |
+| ------------ | -------- | ------------------------------ |
+| `contract`   | `Bytes`  | The address of the contract.   |
+| `tokenID`    | `String` | The token ID.                  |
+| `creator`    | `Bytes`  | The address of the creator.    |
+| `id`         | `ID`     | The ID of the claim.           |
+| `owner`      | `Bytes`  | The address of the owner.      |
+| `totalUnits` | `BigInt` | The total number of units.     |
+| `uri`        | `String` | The URI of the claim metadata. |
 
 #### `RecentClaims`
 
@@ -122,16 +121,15 @@ The query takes the following input parameters:
 
 The query returns an array of claim objects that match the input parameters. Each claim object has the following fields:
 
-| Field        | Type     | Description                                    |
-| ------------ | -------- | ---------------------------------------------- |
-| `chainName`  | `String` | The name of the chain the claim was minted on. |
-| `contract`   | `Bytes`  | The address of the contract.                   |
-| `tokenID`    | `String` | The token ID.                                  |
-| `creator`    | `Bytes`  | The address of the creator.                    |
-| `id`         | `ID`     | The ID of the claim.                           |
-| `owner`      | `Bytes`  | The address of the owner.                      |
-| `totalUnits` | `BigInt` | The total number of units.                     |
-| `uri`        | `String` | The URI of the claim metadata.                 |
+| Field        | Type     | Description                    |
+| ------------ | -------- | ------------------------------ |
+| `contract`   | `Bytes`  | The address of the contract.   |
+| `tokenID`    | `String` | The token ID.                  |
+| `creator`    | `Bytes`  | The address of the creator.    |
+| `id`         | `ID`     | The ID of the claim.           |
+| `owner`      | `Bytes`  | The address of the owner.      |
+| `totalUnits` | `BigInt` | The total number of units.     |
+| `uri`        | `String` | The URI of the claim metadata. |
 
 #### `ClaimByID`
 
@@ -149,16 +147,15 @@ The query takes the following input parameters:
 
 The query returns a claim object that matches the input parameter. The claim object has the following fields:
 
-| Field        | Type     | Description                                    |
-| ------------ | -------- | ---------------------------------------------- |
-| `chainName`  | `String` | The name of the chain the claim was minted on. |
-| `contract`   | `Bytes`  | The address of the contract.                   |
-| `tokenID`    | `String` | The token ID.                                  |
-| `creator`    | `Bytes`  | The address of the creator.                    |
-| `id`         | `ID`     | The ID of the claim.                           |
-| `owner`      | `Bytes`  | The address of the owner.                      |
-| `totalUnits` | `BigInt` | The total number of units.                     |
-| `uri`        | `String` | The URI of the claim metadata.                 |
+| Field        | Type     | Description                    |
+| ------------ | -------- | ------------------------------ |
+| `contract`   | `Bytes`  | The address of the contract.   |
+| `tokenID`    | `String` | The token ID.                  |
+| `creator`    | `Bytes`  | The address of the creator.    |
+| `id`         | `ID`     | The ID of the claim.           |
+| `owner`      | `Bytes`  | The address of the owner.      |
+| `totalUnits` | `BigInt` | The total number of units.     |
+| `uri`        | `String` | The URI of the claim metadata. |
 
 ### Queries: Fractions
 
@@ -184,14 +181,13 @@ The query takes the following input parameters:
 
 The query returns an array of claim token objects that match the input parameters. Each claim token object has the following fields:
 
-| Field       | Type     | Description                                |
-| ----------- | -------- | ------------------------------------------ |
-| `chainName` | `String` | The name of the chain.                     |
-| `id`        | `ID`     | The ID of the claim token.                 |
-| `owner`     | `Bytes`  | The address of the owner.                  |
-| `tokenID`   | `String` | The token ID.                              |
-| `units`     | `BigInt` | The number of units.                       |
-| `claim`     | `Claim`  | The claim associated with the claim token. |
+| Field     | Type     | Description                                |
+| --------- | -------- | ------------------------------------------ |
+| `id`      | `ID`     | The ID of the claim token.                 |
+| `owner`   | `Bytes`  | The address of the owner.                  |
+| `tokenID` | `String` | The token ID.                              |
+| `units`   | `BigInt` | The number of units.                       |
+| `claim`   | `Claim`  | The claim associated with the claim token. |
 
 The Claim object has the following fields:
 
@@ -221,13 +217,12 @@ The query takes the following input parameters:
 
 The query returns an array of claim token objects that match the input parameters. Each claim token object has the following fields:
 
-| Field       | Type     | Description                                    |
-| ----------- | -------- | ---------------------------------------------- |
-| `chainName` | `String` | The name of the chain the claim was minted on. |
-| `id`        | `ID`     | The ID of the claim token.                     |
-| `owner`     | `Bytes`  | The address of the owner.                      |
-| `tokenID`   | `String` | The token ID.                                  |
-| `units`     | `BigInt` | The number of units.                           |
+| Field     | Type     | Description                |
+| --------- | -------- | -------------------------- |
+| `id`      | `ID`     | The ID of the claim token. |
+| `owner`   | `Bytes`  | The address of the owner.  |
+| `tokenID` | `String` | The token ID.              |
+| `units`   | `BigInt` | The number of units.       |
 
 #### `ClaimTokenById` Query
 
@@ -245,14 +240,13 @@ The query takes the following input parameters:
 
 The query returns a claim token object that matches the input parameter. The claim token object has the following fields:
 
-| Field       | Type     | Description                                    |
-| ----------- | -------- | ---------------------------------------------- |
-| `chainName` | `String` | The name of the chain the claim was minted on. |
-| `id`        | `ID`     | The ID of the claim token.                     |
-| `owner`     | `Bytes`  | The address of the owner.                      |
-| `tokenID`   | `String` | The token ID.                                  |
-| `units`     | `BigInt` | The number of units.                           |
-| `claim`     | `Claim`  | The claim associated with the claim token.     |
+| Field     | Type     | Description                                |
+| --------- | -------- | ------------------------------------------ |
+| `id`      | `ID`     | The ID of the claim token.                 |
+| `owner`   | `Bytes`  | The address of the owner.                  |
+| `tokenID` | `String` | The token ID.                              |
+| `units`   | `BigInt` | The number of units.                       |
+| `claim`   | `Claim`  | The claim associated with the claim token. |
 
 The Claim object has the following fields:
 
@@ -276,31 +270,4 @@ const { indexer, storage } = hypercertsClient;
 const claimById = await indexer.claimById(claimId);
 // Get the off-chain metadata
 const metadata = await storage.getMetadata(claimById.claim.uri);
-```
-
-## Contract
-
-### Typechain bindings
-
-We export the [typechain](https://github.com/dethcrypto/TypeChain) bindings,
-which you can import and use from your TypeScript/JavaScript codebase.
-
-For example:
-
-```js
-import { ethers } from "ethers";
-import {
-  HyperCertMinterFactory,
-  HypercertMinterABI,
-  IHypercertTokenABI,
-} from "@hypercerts-org/sdk";
-
-const provider = new ethers.getDefaultProvider(network);
-const contractInterface = new ethers.utils.Interface(HypercertMinterABI);
-const contract = new ethers.Contract(
-  contractAddress,
-  HypercertMinterABI,
-  provider,
-);
-const metadataUri = await contract.functions.uri(tokenId);
 ```

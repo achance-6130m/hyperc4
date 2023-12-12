@@ -6,13 +6,15 @@ Generally, we follow the pattern of throwing on errors and letting those surface
 
 To support debugging we've implemented some custom errors.
 
-| Error                 | Reason                                            | Payload                      |
-| --------------------- | ------------------------------------------------- | ---------------------------- | --------- |
-| ClientError           | An error caused by the client                     | `{ [key: string]: unknown }` |
-| FetchError            | An error caused by a failed API call              | `{ [key: string]: unknown }` |
-| InvalidOrMissingError | An error caused by a missing environment variable | `{ keyName: string }`        |
-| MalformedDataError    | An error caused by invalid or malformed data      | `{ [key: string]: unknown }` |
-| MintingError          | An error caused by a failed EVM call to mint      | `{ [key: string]: unknown }` |
-| StorageError          | An error caused by NFT-/Web3 Storage              | `{ [key: string]: unknown }` |
-| UnsupportedChainError | An error caused by an unsupported EVM chain ID    | `{ chainID: string           | number }` |
-| UnknownSchemaError    | An error caused by a missing validation schema    | `{ schemaName: string }`     |
+| Error                   | Description                                          | Payload                      |
+| ----------------------- | ---------------------------------------------------- | ---------------------------- |
+| `ClientError`           | An error that is caused by a problem with the client | `{ "key": "value" }`         |
+| `ContractError`         | An error that is returned by the contract            | \`{ "data": "BaseError       |
+| `FetchError`            | Fails fetching a remote resource                     | `{ "key": "value" }`         |
+| `InvalidOrMissingError` | The provided value was undefined or empty            | `{ "key": "value" }`         |
+| `MintingError`          | Minting transaction failed                           | `{ "key": "value" }`         |
+| `StorageError`          | Fails storing to a remote resource                   | `{ "key": "value" }`         |
+| `UnknownSchemaError`    | Schema could not be loaded                           | `{ "schemaName": "string" }` |
+| `MalformedDataError`    | Data doesn't conform to expectations                 | `{ "key": "value" }`         |
+| `UnsupportedChainError` | This blockchain is not yet supported                 | \`{ "chainID": "string       |
+| `ConfigurationError`    | The configuration was invalid                        | `{ "key": "value" }`         |
