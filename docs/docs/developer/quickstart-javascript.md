@@ -28,15 +28,20 @@ Import the SDK into your project and create a new instance of `HypercertClient` 
 
 ```js
 import { HypercertClient } from "@hypercerts-org/sdk";
-import { ethers } from "ethers";
+import { createWalletClient, custom } from "viem";
+import { mainnet } from "viem/chains";
+
+const walletClient = createWalletClient({
+  chain: mainnet,
+  transport: custom(window.ethereum),
+});
 
 // NOTE: you should replace this with your own JSON-RPC provider to the network
 // This should have signing abilities and match the `chainId` passed into HypercertClient
-const operator = ethers.providers.getDefaultProvider("goerli");
 
 const client = new HypercertClient({
   chainId: 5, // goerli testnet
-  operator,
+  walletClient,
   nftStorageToken,
   web3StorageToken,
 });
@@ -45,7 +50,7 @@ const client = new HypercertClient({
 Hypercerts is a multi-chain protocol.
 See [here](./supported-networks.md) for a list of currently supported networks.
 
-> **Note** If there's no `operator`, `nftStorageToken` or `web3StorageToken` provided, the client will run in [read-only mode](#read-only-mode).
+> **Note** If there's no `walletClient`, `nftStorageToken` or `web3StorageToken` provided, the client will run in [read-only mode](#read-only-mode).
 
 ## Make a Hypercert
 
@@ -69,7 +74,7 @@ if (!valid) {
 }
 
 // Set the total amount of units available
-const totalUnits: BigNumberish = 10_000_000
+const totalUnits: bigint = 10000n
 
 // Define the transfer restriction
 const transferRestrictions: TransferRestrictions = TransferRestrictions.FromCreatorOnly
