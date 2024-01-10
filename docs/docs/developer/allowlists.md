@@ -16,8 +16,8 @@ import {
 } from "@hypercerts-org/sdk";
 
 const allowlist: Allowlist = [
-  { address: "0x123", units: 100 },
-  { address: "0xabc", units: 100 },
+  { address: "0x123....asfcnaes", units: 100n },
+  { address: "0xabc....w2dwqwef", units: 100n },
 ];
 ```
 
@@ -25,10 +25,10 @@ Then, call `createAllowlist` with the metadata and allowlist.
 
 ```js
 const { metadata } = formatHypercertData(...);
-const totalUnits = "10000";
+const totalUnits = 10000n;
 const transferRestrictions = TransferRestrictions.FromCreatorOnly
 
-const { claimId } = await hypercerts.createAllowlist({
+const txHash = await hypercerts.createAllowlist({
   allowList,
   metaData,
   totalUnits,
@@ -50,11 +50,11 @@ Finally, the method invokes the `createAllowlist` function on the contract with 
 
 Users can claim their fraction tokens for many hypercerts at once using `mintClaimFractionFromAllowlist`. To determine the input the following information is required:
 
-| Variable | Type         | Source       |
-| -------- | ------------ | ------------ |
-| claimId  | BigNumberish | Hypercert ID |
-| units    | BigNumberish | Allowlist    |
-| proof    | BytesLike[]  | Merkle tree  |
+| Variable | Type   | Source        |
+| -------- | ------ | ------------- | ----------- |
+| claimId  | bigint | Hypercert ID  |
+| units    | bigint | Allowlist     |
+| proof    | `(Hex  | ByteArray)[]` | Merkle tree |
 
 We store the allowlist and the Merkle tree in the metadata of the Hypercert. To understand the Merkle tree data structures, check out the [OpenZeppelin merkle tree library](https://github.com/OpenZeppelin/merkle-tree). You can get the `proof` and `units` by traversing the merkle tree.
 
